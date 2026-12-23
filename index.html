@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payout Notification</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <button class="changeData" onclick="changeData()">Change Data</button>
+  <main class="page-wrapper">
+    <article class="payout-card" aria-labelledby="payout-heading">
+      <!-- Top section: brand mark, headline, primary action -->
+      <header class="card-header">
+        <div class="brand-logo" aria-label="Brand Logo">
+          <!-- Replace this placeholder SVG or swap in an <img> for your own brand -->
+          <img src="./ebay.png" alt="ebay" class="logo">
+        </div>
+
+        <h1 id="payout-heading" class="payout-headline">
+          <span id="headline-price">£3,100.00</span> was sent to your bank account
+        </h1>
+
+        <a href="#details" class="cta-button">See details</a>
+      </header>
+
+      <hr class="section-divider" />
+
+      <!-- Bottom section: payout breakdown -->
+      <section class="payout-details" aria-label="Payout summary">
+        <dl class="details-list">
+          <div class="detail-row">
+            <dt class="detail-label">Total payout</dt>
+            <dd id="total-payout" class="detail-value">£3,100.00</dd>
+          </div>
+
+          <div class="detail-row">
+            <dt class="detail-label">Sent to</dt>
+            <dd class="detail-value">Bank account ending in 5271</dd>
+          </div>
+
+          <div class="detail-row">
+            <dt class="detail-label">Payout type</dt>
+            <dd class="detail-value">Seller initiated</dd>
+          </div>
+
+          <div class="detail-row">
+            <dt class="detail-label">Date</dt>
+            <dd id="payout-date" class="detail-value">03 Dec, 2026</dd>
+          </div>
+          <div class="detail-row">
+            <dt class="detail-label">Payout ID</dt>
+            <dd class="detail-value">89587378</dd>
+          </div>
+          <div class="detail-row">
+            <dt class="detail-label">Est. arrival</dt>
+            <dd class="detail-value">1-3 business days</dd>
+          </div>
+        </dl>
+      </section>
+    </article>
+  </main>
+
+  <dialog id="change-data-dialog" class="data-dialog" aria-labelledby="dialog-title">
+    <form id="change-data-form" class="dialog-form" method="dialog">
+      <h2 id="dialog-title" class="dialog-title">Update Payout Data</h2>
+
+      <label class="dialog-field">
+        <span class="dialog-label">Price</span>
+        <input id="price-input" name="price" type="text" inputmode="decimal" placeholder="e.g. 3100.00" required />
+      </label>
+
+      <label class="dialog-field">
+        <span class="dialog-label">Date</span>
+        <input id="date-input" name="date" type="date" required />
+      </label>
+
+      <p id="dialog-error" class="dialog-error" role="alert" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" id="cancel-dialog-btn" class="dialog-btn dialog-btn-secondary">Cancel</button>
+        <button type="submit" class="dialog-btn dialog-btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
